@@ -1,39 +1,45 @@
-# Ongole AQI Predictor
+# Ongole air by weather
 
-Machine learning model to predict the Air Quality Index (AQI) in Ongole, Andhra Pradesh.
+Set the temperature, wind and rain, and see the air Ongole usually gets with them.
 
-## Overview
-Predicts future AQI levels in Ongole using historical air quality data, weather variables, and time-series modeling. Useful for local planning and health awareness around RGUKT Ongole and the region.
+**Open it: https://chan424.github.io/ongole-aqi-predictor/**
 
-## Features
-- Time-series forecasting (LSTM, ARIMA, or Prophet)
-- Feature engineering with weather data (temperature, humidity, wind)
-- Model evaluation metrics (RMSE, MAE, R²)
-- Prediction visualizations and confidence intervals
-- Support for daily/hourly forecasts
+It is a static page. There is nothing to install, no account and no key, and files you choose are read on your device and never uploaded.
 
-## Tech Stack
-- **Language**: Python
-- **Libraries**: Pandas, NumPy, Scikit-learn, TensorFlow/Keras or Statsmodels, Matplotlib/Seaborn
-- **Data**: Historical AQI + meteorological data for Ongole
+## How it works
 
-## Methodology
-1. Data collection and cleaning
-2. Exploratory data analysis
-3. Feature selection and engineering
-4. Model training and hyperparameter tuning
-5. Evaluation and deployment-ready predictions
+Ridge regression from weather and month to daily PM2.5, tested on the latest 365 days, which it had not seen.
 
-## Getting Started
-```bash
-git clone https://github.com/chan424/ongole-aqi-predictor.git
-cd ongole-aqi-predictor
-pip install -r requirements.txt
-jupyter notebook  # or python predict.py
+Air quality comes from the Copernicus Atmosphere Monitoring Service (CAMS) global model and weather from ERA5 and forecast models, both through [Open-Meteo](https://open-meteo.com/) under CC BY 4.0. These are model values averaged over about 45 km, not monitor readings. For official bulletins use [CPCB](https://airquality.cpcb.gov.in/).
+
+The daily history in `data/` was downloaded with `tools/fetch-data.mjs` in [chan424.github.io](https://github.com/chan424/chan424.github.io). It is a snapshot: each file states its first and last day.
+
+## Run it yourself
+
+```sh
+python -m http.server 8000
 ```
 
-## Data
-Place historical AQI CSV files in the `data/` directory.
+Then open http://localhost:8000. Any static file server works.
 
-## License
-MIT
+## Tests
+
+```sh
+node --test tests/
+```
+
+Node 22 or newer, no packages to install. The same tests run on every push.
+
+## Where things are
+
+| File | What it holds |
+| --- | --- |
+| `app.js` | This page |
+| `core/` | AQI formula, statistics, charts and styles shared with the sister projects |
+| `tests/` | Tests for the formulas and models |
+
+`core/` is generated from [chan424.github.io](https://github.com/chan424/chan424.github.io). Change it there, so every project gets the fix.
+
+## Licence
+
+Code: [MIT](LICENSE). Data: CC BY 4.0, credit Open-Meteo and CAMS.

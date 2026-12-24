@@ -25,7 +25,7 @@ Then open http://localhost:8000. Any static file server works.
 ## Tests
 
 ```sh
-node --test tests/
+node --test "tests/**/*.test.mjs"
 ```
 
 Node 22 or newer, no packages to install. The same tests run on every push.
